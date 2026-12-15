@@ -1,0 +1,60 @@
+# Kubelet DRA driver settings, introduced in Bottlerocket v1.66.0
+# (bottlerocket-core-kit v17.0.0 / bottlerocket-settings-models 0.29.0).
+# Later versions add settings to this file via version inheritance.
+
+[[docs.ref.nvidia-enabled]]
+name_override = "nvidia.enabled"
+tags = [
+    "nvidia-dra"
+]
+description = """
+Turns the NVIDIA GPU DRA driver on or off.
+The driver runs as the `nvidia-dra-driver-gpu` host service.
+"""
+accepted_values = [
+    "`true`",
+    "`false`"
+]
+default = "`false`"
+note = """
+This setting is available only on the Kubernetes 1.34 to 1.37 NVIDIA variants, including the FIPS variants.
+"""
+warning = """
+The driver runs only if you also set `settings.kubelet-device-plugins.nvidia.enabled` to `false`.
+If the NVIDIA device plugin is on, Bottlerocket does not start the DRA driver, because only one of the two can publish the GPUs.
+"""
+see = [
+    ["[Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)"],
+    ["[NVIDIA DRA Driver for GPUs](https://github.com/NVIDIA/k8s-dra-driver-gpu)"]
+]
+[[docs.ref.nvidia-enabled.example]]
+comment = "Use the NVIDIA GPU DRA driver in place of the NVIDIA device plugin."
+direct_toml = """
+[settings.kubelet-device-plugins.nvidia]
+enabled = false
+
+[settings.kubelet-dra-drivers.nvidia]
+enabled = true
+"""
+direct_shell = """
+apiclient set \\
+    settings.kubelet-device-plugins.nvidia.enabled=false \\
+    settings.kubelet-dra-drivers.nvidia.enabled=true
+"""
+
+[[docs.tag.nvidia-dra]]
+heading = "NVIDIA GPU DRA driver"
+description = """
+Dynamic Resource Allocation (DRA) is a Kubernetes API that lets pods request devices through resource claims.
+The Kubernetes 1.34 to 1.37 NVIDIA variants include the NVIDIA GPU DRA driver as an opt-in host service.
+The driver is a kubelet plugin that publishes the GPUs on the node as DRA devices.
+
+The NVIDIA device plugin and the DRA driver both publish GPUs, so Bottlerocket runs only one of them:
+
+1. If `settings.kubelet-device-plugins.nvidia.enabled` is `true` or unset, the device plugin runs and the DRA driver does not.
+1. If the device plugin is off and `settings.kubelet-dra-drivers.nvidia.enabled` is `true`, the DRA driver runs.
+1. If the device plugin is off and the DRA driver is off, neither one runs.
+
+The driver registers the node under the name in `settings.kubernetes.hostname-override`, if you set it.
+Otherwise, it uses the host name.
+"""

@@ -1,0 +1,95 @@
+# DRANET network DRA driver settings, introduced in Bottlerocket v1.69.0
+# (bottlerocket-core-kit v18.0.0 / bottlerocket-settings-models 0.33.0).
+# These entries are merged on top of the earlier kubelet-dra-drivers settings via
+# version inheritance, so only the newly added settings are defined here.
+
+[[docs.ref.net-enabled]]
+name_override = "net.enabled"
+tags = [
+    "dranet"
+]
+description = """
+Turns the DRANET network DRA driver on or off.
+The driver runs as the `dranet` host service.
+"""
+accepted_values = [
+    "`true`",
+    "`false`"
+]
+default = "`false`"
+note = """
+This setting is available only on the Kubernetes 1.34 to 1.37 NVIDIA variants, including the FIPS variants.
+When you change this setting, Bottlerocket starts or stops the service on the running host.
+You do not need to reboot.
+"""
+see = [
+    ["[DRANET](https://github.com/kubernetes-sigs/dranet)"]
+]
+[[docs.ref.net-enabled.example]]
+comment = "Turn on DRANET to advertise the EFA devices on the node."
+direct_toml = """
+[settings.kubelet-dra-drivers.net]
+enabled = true
+"""
+direct_shell = """
+apiclient set settings.kubelet-dra-drivers.net.enabled=true
+"""
+
+[[docs.ref.net-bind-address]]
+name_override = "net.bind-address"
+tags = [
+    "dranet"
+]
+description = """
+Sets the IP address and port where DRANET serves its metrics and health check endpoints.
+"""
+accepted_values = [
+    "An IPv4 or IPv6 address and a port, for example `127.0.0.1:9177` or `[::1]:9177`. Host names, such as `localhost`, are not accepted."
+]
+default = "`127.0.0.1:9177`"
+warning = """
+If you set an address other than a loopback address, other hosts that can reach the node can read the metrics and health check endpoints.
+"""
+[[docs.ref.net-bind-address.example]]
+comment = "Serve the DRANET metrics on port 9178."
+direct_toml = """
+[settings.kubelet-dra-drivers.net]
+bind-address = "127.0.0.1:9178"
+"""
+direct_shell = """
+apiclient set settings.kubelet-dra-drivers.net.bind-address="127.0.0.1:9178"
+"""
+
+[[docs.ref.net-advertised-devices]]
+name_override = "net.advertised-devices"
+tags = [
+    "dranet"
+]
+description = """
+Selects the network devices that DRANET advertises to Kubernetes as allocatable devices.
+"""
+accepted_values = [
+    "`efa` : only Elastic Fabric Adapter (EFA) devices."
+]
+default = "`efa`"
+note = """
+DRANET does not advertise the elastic network interfaces (ENIs) that the Amazon VPC CNI plugin manages.
+"""
+see = [
+    ["[Elastic Fabric Adapter](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html)"]
+]
+
+[[docs.tag.dranet]]
+heading = "DRANET network DRA driver"
+description = """
+DRANET is a Kubernetes DRA driver for network devices.
+The Kubernetes 1.34 to 1.37 NVIDIA variants include DRANET as an opt-in host service.
+
+When you turn on DRANET, it advertises the EFA devices on the node.
+Pods can then request EFA devices through resource claims.
+DRANET registers the node under the name in `settings.kubernetes.hostname-override`, if you set it.
+Otherwise, it uses the host name.
+
+DRANET and the NVIDIA GPU DRA driver are independent.
+You can turn on one, both, or neither.
+"""
