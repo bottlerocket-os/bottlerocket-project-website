@@ -1,0 +1,29 @@
+[[docs.ref.nvidia-disable-health-checks]]
+name_override = "nvidia.disable-health-checks"
+description = """
+Specifies the Xid errors that don't mark a GPU unhealthy.
+Bottlerocket passes this setting to the device plugin as the `DP_DISABLE_HEALTHCHECKS` environment variable.
+"""
+accepted_values = [
+    "A list of unique Xid numbers greater than `0`, for example `[94]` or `[94, 119]`",
+    "`\"all\"` to turn off all GPU health checks",
+    "`\"\"` or `[]` to restore the default health checks"
+]
+default = "unset, which keeps the device plugin's default health checks."
+warning = """
+Listed Xids no longer mark a GPU unhealthy, so real faults reported with them are hidden too.
+List only contained errors, such as Xid `94`, and keep health checks for uncontained errors, such as Xid `95`.
+"""
+see = [
+    ["[NVIDIA Xid Errors](https://docs.nvidia.com/deploy/xid-errors/latest/index.html)"],
+    ["[NVIDIA K8s Device Plugin Health Checks](https://github.com/NVIDIA/k8s-device-plugin?tab=readme-ov-file#health-checks)"],
+]
+[[docs.ref.nvidia-disable-health-checks.example]]
+comment = "Keep GPUs healthy when they report Xid 94 (contained error)."
+direct_toml = """
+[settings.kubelet-device-plugins.nvidia]
+disable-health-checks = [94]
+"""
+direct_shell = """
+apiclient set --json '{"kubelet-device-plugins":{"nvidia":{"disable-health-checks":[94]}}}'
+"""
