@@ -1,4 +1,4 @@
 +++
-title="1.70.x (Current)"
+title="1.70.x"
 type="docs"
 +++
