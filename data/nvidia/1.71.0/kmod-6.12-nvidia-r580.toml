@@ -1,0 +1,79 @@
+# Extracted from https://github.com/bottlerocket-os/bottlerocket/tree/develop/packages/kmod-6.12-nvidia-r580/Cargo.toml
+[package]
+name = "kmod-6_12-nvidia-r580"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../build.rs"
+
+[lib]
+path = "../packages.rs"
+
+[package.metadata.build-package]
+package-name = "kmod-6.12-nvidia-r580"
+releases-url = "https://docs.nvidia.com/datacenter/tesla/"
+
+[[package.metadata.build-package.external-files]]
+url = "https://s3.amazonaws.com/EULA/NVidiaEULAforAWS.pdf"
+sha512 = "e1926fe99afc3ab5b2f2744fcd53b4046465aefb2793e2e06c4a19455a3fde895e00af1415ff1a5804c32e6a2ed0657e475de63da6c23a0e9c59feeef52f3f58"
+
+[[package.metadata.build-package.external-files]]
+url = "https://aws-nvidia-license-agreement.s3.amazonaws.com/NvidiaGridAWSUserLicenseAgreement.DOCX"
+sha512 = "915d76bc26f7b39202883b6f902ebde1194d1f3e45e6c858ee42ac48615e4b315c658ba78d24bd72a3011289c2ea888ee17089f674497f1cba58d0e0c8f37c7a"
+
+[[package.metadata.build-package.external-files]]
+url = "https://us.download.nvidia.com/tesla/580.196.11/NVIDIA-Linux-x86_64-580.196.11.run"
+sha512 = "bb86dcf7ec6b6df530d196fd9dd688ac373158e2b56a6b36214fee297cd6775b1fe9b1275e640e17609a34ba57e886029ee5550547cbd0f186bb280fb9d24a21"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://us.download.nvidia.com/tesla/580.196.11/NVIDIA-Linux-aarch64-580.196.11.run"
+sha512 = "6ec120b028b58afcc03c843a4eabb94ad2f57c66b105dca6b1e12f48b097a621359eeba01dbabd235cdd3f49701800428abc0348a5b7872b82a7afe6591f370f"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/nvidia-fabricmanager-580.196.11-1.amzn2023.x86_64.rpm"
+sha512 = "01899e159c31c886c56eb6b656924a9663e9a40a9b74d140734e0140e3de0cae2cb621814583a0ec4d9c0c5690828feb191c5e4067511b8297118b6357c7215e"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/nvidia-fabricmanager-580.196.11-1.amzn2023.aarch64.rpm"
+sha512 = "97110d7054b2445f08625c7f1f33ea2b76488879ec891f3324891a65e07f044897139f79663633ed121cc2f179ef37d8a4e98a0ca5356b2c92d7a4a996765305"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/libnvidia-nscq-580.196.11-1.amzn2023.x86_64.rpm"
+sha512 = "f87ab2900ace26faeb3d284155037e044bc672f950d0cd844836f1126a4c4eb228e59c48e1d3b4597a3739d619b3c4a05a9cd504edcfc5deabadf154337286ed"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/libnvidia-nscq-580.196.11-1.amzn2023.aarch64.rpm"
+sha512 = "6ebf3f01fb184c3aa70c0e1b3ba4cfba00c888396206cc3647b7573a4410f9e6af7653e89716971280fbcfc0cd9555192833803f4bae9deb518527c5f045bbc5"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/nvidia-imex-580.196.11-1.amzn2023.x86_64.rpm"
+sha512 = "318696d7d8126d63de37a57768a49f9daa87901c3220eb4b303b36939f53f3d562fc543be16708bb22c9f5ede68f7e0151021a68b9f7033c43cbba28818dd5a8"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/nvidia-imex-580.196.11-1.amzn2023.aarch64.rpm"
+sha512 = "afe6ca87b4a2c6e8621b94f8036429287827053b68038d8521771cbec091e1b1983275e9e1db2da588fa5c2d158b1fa18609adcad90f6d615a911755a7aa6e59"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://s3.amazonaws.com/ec2-linux-nvidia-drivers/grid-19.8/NVIDIA-Linux-x86_64-580.196.11-grid-aws.run"
+sha512 = "cb37e1a87819e58d177847c73143565c6b644775e7743b9c6ef0901b5863cd507feaecd1e4ab3531bee1b88e033d2c6275756d022ef58f6b9ec9f87a6e9fda80"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/580.196.11/COPYING"
+sha512 = "f9cee68cbb12095af4b4e92d01c210461789ef41c70b64efefd6719d0b88468b7a67a3629c432d4d9304c730b5d1a942228a5bcc74a03ab1c411c77c758cd938"
+force-upstream = true
+
+[[package.metadata.build-package.external-files]]
+url = "https://github.com/NVIDIA/gdrcopy/archive/v2.6/gdrcopy-2.6.tar.gz"
+sha512 = "3653881de4380ecf85d26a93d9e4ce66679001c9901189707fb13cb98f2ff841eb6d67b63784d1e048db7f7c1975052f22fea0f7813233d96fded2bd39031342"
+
+[build-dependencies]
+kernel-6_12 = { path = "../kernel-6.12" }
